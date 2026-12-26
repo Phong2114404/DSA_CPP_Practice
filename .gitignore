@@ -1,0 +1,16 @@
+# Build outputs
+build/
+*.exe
+*.o
+*.obj
+*.out
+
+# Debug files
+*.pdb
+
+# VS Code temporary files
+.vscode/ipch/
+
+# OS files
+.DS_Store
+Thumbs.db

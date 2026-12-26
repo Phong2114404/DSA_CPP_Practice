@@ -1,0 +1,43 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build DSA Topic",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$src = @(Get-ChildItem -LiteralPath '${fileDirname}' -Filter '*.cpp' -File | ForEach-Object { $_.FullName }); if ($src.Count -eq 0) { throw 'No C++ source files found' }; & 'C:\\msys64_new\\ucrt64\\bin\\g++.exe' -std=c++17 -g -Wall -Wextra @src -o '${fileDirname}\\main.exe'; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Build LeetCode Exercise",
+			"type": "cppbuild",
+			"command": "C:\\msys64_new\\ucrt64\\bin\\g++.exe",
+			"args": [
+				"-std=c++17",
+				"-g",
+				"-Wall",
+				"-Wextra",
+				"${file}",
+				"-o",
+				"${fileDirname}\\${fileBasenameNoExtension}.exe"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		}
+	]
+}
